@@ -133,6 +133,7 @@ public class PlayerMenu : NetworkBehaviour
             else
             {
                 mainMenuCanvas.transform.GetChild(i).gameObject.SetActive(false) ;
+                Debug.Log("Panel index is " + panelIndex);
             }
         }
     }
@@ -151,7 +152,7 @@ public class PlayerMenu : NetworkBehaviour
     #region PlayerControls
     private void DisablePlayerControls()
     {
-
+        playerReference.GetComponent<Rigidbody>().velocity = Vector3.zero;
         playerReference.GetComponent<PlayerMovement>().enabled = false;
         playerReference.GetComponent<ThirdPersonControls>().enabled = false;
         playerReference.GetComponent<PlayerAiming>().enabled = false;

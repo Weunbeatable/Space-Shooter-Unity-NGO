@@ -12,12 +12,11 @@ differently.
  */
 public class DelayedTargeting : TargetingStrategy
 {
-    [SerializeField] private Texture2D cursorTexture;
+    [SerializeField] GameObject cursorObject; 
     [SerializeField] private Vector2 cursorHotspot;
     [SerializeField] private InputReader inputReader;
     [SerializeField] private bool hasTargettingStarted;
     [SerializeField] private GameObject playerReference;
-    [SerializeField] private Transform cursorTarget;
 
     [Header("Controller values")]
     private Vector2 controllerAim;
@@ -26,6 +25,7 @@ public class DelayedTargeting : TargetingStrategy
     private float smoothSpeed = 5.0f; 
 
     Vector3 previousMovementInput;
+    Vector3 cursorObjectStartPos = new Vector3(0, 0, 0);
     private bool hasFinihedTargeting;
     private Camera mainCamera;
     private bool IsUsingGamepad;
@@ -34,6 +34,10 @@ public class DelayedTargeting : TargetingStrategy
     {
         if (!IsOwner) { return; }
         
+        if(cursorObject != null)
+        {
+            cursorObject.SetActive(false);
+        }
       //  inputReader.UseAbilityEvent += AttemptToUseAbility;
         inputReader.PrimaryFireEvent += InputReader_PrimaryFireEvent;
     }
@@ -77,7 +81,7 @@ public class DelayedTargeting : TargetingStrategy
         float ypos = normalizedAim.y ;
         Vector3 targetPosition = new Vector3(xpos, ypos, 0f);
 
-        cursorTarget.position = Vector2.Lerp(cursorTarget.position, targetPosition, smoothSpeed * Time.deltaTime);
+        cursorObject.transform.position = Vector2.Lerp(playerReference.transform.position, targetPosition, smoothSpeed * Time.deltaTime);
    
     }
     private void ThirdPersonAimControlMouse()
@@ -116,6 +120,7 @@ public class DelayedTargeting : TargetingStrategy
     private void InputReader_PrimaryFireEvent(bool obj)
     {
         if (!IsOwner) { return; }
+        Debug.Log("Firing Payload!!!");
         if (hasTargettingStarted == false) { return; } // no need to even try setting cursor target because targetting has not started, Access to this script should not have started but in some strange scenario it does don't trigger anything
         hasTargettingStarted = false;
     }
@@ -140,9 +145,10 @@ public class DelayedTargeting : TargetingStrategy
         }
         while (hasTargettingStarted == true)
         {
-            Debug.Log("looking for target");
-            Cursor.SetCursor(cursorTexture, cursorHotspot, CursorMode.Auto); // change cursor during firing
-            shipPlayer.AssignAbilityLookTarget(playerReference.transform,playerReference.transform);
+            cursorObject.SetActive(true);
+            GameObject PayloadIndicator = Instantiate(cursorObject, playerReference.transform.position, Quaternion.identity);
+            cursorObject = PayloadIndicator;
+            shipPlayer.AssignAbilityLookTarget(cursorObject.transform,cursorObject.transform);
             shipPlayer.SetAbilityPriority(19);
 
             //set cursor moving logic
@@ -176,7 +182,8 @@ public class DelayedTargeting : TargetingStrategy
     public override void OnNetworkDespawn()
     {
         if (!IsOwner) { return; }
-       // inputReader.UseAbilityEvent -= AttemptToUseAbility;
+        // inputReader.UseAbilityEvent -= AttemptToUseAbility;
+        inputReader.PrimaryFireEvent -= InputReader_PrimaryFireEvent;
     }
 
     private void HandleMove(Vector2 movementInput)

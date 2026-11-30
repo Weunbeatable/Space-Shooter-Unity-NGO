@@ -55,12 +55,19 @@ public class TextScroller : NetworkBehaviour
         textRectA.DOAnchorPosX(0, warningDuration / 1.2f)
            .SetEase(Ease.Linear)
            .SetLoops(-1, LoopType.Incremental)
-           .OnStepComplete(() => textRectA.anchoredPosition = new Vector2(textWidth, 0));
+           .OnStepComplete(() => ResetTextAnchors(textRectA, textWidth));
 
         textRectB.DOAnchorPosX(0, warningDuration / 1.2f)
             .SetEase(Ease.Linear)
             .SetLoops(-1, LoopType.Incremental)
-            .OnStepComplete(() => textRectB.anchoredPosition = new Vector2(textWidth, 0));
+            .OnStepComplete(() => ResetTextAnchors(textRectB, textWidth));
+    }
+
+    public void ResetTextAnchors(RectTransform textTransform, float textWidth)
+    {
+        // Turn of parent to avoid weird glitching where it randomly starts on and off on the side wasting resources silently. 
+        textTransform.anchoredPosition = new Vector2(textWidth, 0);
+        textTransform.parent.gameObject.SetActive(false);
     }
 
 }

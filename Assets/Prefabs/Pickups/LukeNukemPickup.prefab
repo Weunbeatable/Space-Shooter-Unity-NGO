@@ -278,7 +278,11 @@ VisualEffect:
     m_Gradient:
       m_Array: []
     m_NamedObject:
-      m_Array: []
+      m_Array:
+      - m_Value: {fileID: 1269116562925425082, guid: f075e254465ab4f4ca310cbec3ed905b,
+          type: 3}
+        m_Name: MeshToMaterialize
+        m_Overridden: 1
     m_Bool:
       m_Array: []
 --- !u!73398921 &472216878317441025
