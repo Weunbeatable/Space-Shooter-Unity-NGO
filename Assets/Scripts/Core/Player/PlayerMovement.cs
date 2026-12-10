@@ -19,7 +19,8 @@ public class PlayerMovement : NetworkBehaviour
     [field: SerializeField] public AbilityPresentationController abilityController { get; set; } // field will leave it exposed in editor without open to modification
 
     [Header("Settings")]
-    [SerializeField] private float movementSpeed = 4f;
+    [SerializeField] private float defaultMovementSpeed = 50; 
+    [SerializeField] private float movementSpeed = 50f;
     [SerializeField] private float turningRate = 30f;
     [SerializeField] private bool didAltitudeChange;
     [Tooltip("Possible altitude changes the ship can make in the y axis. ")]
@@ -33,7 +34,9 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private bool UseControls = true;
     [SerializeField] float spinDuration = 0.6f;
     [SerializeField] float spinAmmount = 360f;
+    float alteredDuration;
     private bool isSpinning;
+    private bool speedAltered; 
 
     Vector3 previousMovementInput;
     
@@ -65,6 +68,16 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsOwner) return;
         // input of our device * -turn rate so its not inverted and make framerate independent
         if(UseControls == false) { return; }
+        if (speedAltered == true)
+        {
+            alteredDuration -= Time.deltaTime;
+            Debug.Log("Remaining Time " + alteredDuration);
+        }
+        if (alteredDuration <= 0f)
+        {
+            speedAltered = false;
+            movementSpeed = defaultMovementSpeed; // reset player speed once done. 
+        }
         float yRotation = previousMovementInput.x * -turningRate * Time.deltaTime;
         
         bodyTransform.Rotate(0f, yRotation, 0f);
@@ -73,7 +86,7 @@ public class PlayerMovement : NetworkBehaviour
     private void FixedUpdate()
     {
         if(!IsOwner) return;
-        
+     
         if(UseControls == false) { return; }
         playerBody.velocity = bodyTransform.forward.normalized* previousMovementInput.y * movementSpeed;
 
@@ -203,4 +216,33 @@ public class PlayerMovement : NetworkBehaviour
         }
     }
     public InputReader GetInputReader() => inputReader;
+    public void SetMovementSpeed(float speed, float durationOfEffect)
+    {
+
+        // setup client rpc params
+        ClientRpcParams clientRpc = new ClientRpcParams
+        {
+            // send params to targeted client in this case i'm getting the target based off thier Id
+            Send = new ClientRpcSendParams
+            {
+                TargetClientIds = new ulong[]
+                {
+                    OwnerClientId,
+                }
+            }
+        };
+        
+        ModifyClientSpeedValuesClientRpc( speed, durationOfEffect, clientRpc);
+       
+    }
+
+    [ClientRpc]
+    private void ModifyClientSpeedValuesClientRpc( float speed, float duration, ClientRpcParams clientRpc)
+    {
+        movementSpeed = movementSpeed / Mathf.Abs( speed);
+        alteredDuration = duration;
+        speedAltered = true;
+    }
+
+
 }

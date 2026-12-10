@@ -97,10 +97,10 @@ public class InputReader : ScriptableObject, IPlayerActions
         {
             UseAbilityEvent?.Invoke(true);
         }
-        else if (context.canceled)
+/*        else if (context.canceled)
         {
             UseAbilityEvent?.Invoke(false);
-        }
+        }*/
     }
 
     public void OnBoost(InputAction.CallbackContext context)

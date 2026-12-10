@@ -21,6 +21,7 @@ public class ThirdPersonControls : NetworkBehaviour
     [Tooltip("position control of ship")][SerializeField] float positionPitchFator = -2f; // how much we affect the change in ship position upon using a control
     [Tooltip("adjust values to affect ships yaw position")][SerializeField] float positionYawFactor = -5f;
     [Tooltip("refernce to player rigidbody")][SerializeField] Rigidbody playerBody;
+    [SerializeField] float defaultThrustValue = 10;
     [SerializeField] float ThrustValue = 10f;
     [SerializeField] float BrakeValue = 15f;
 
@@ -52,8 +53,11 @@ public class ThirdPersonControls : NetworkBehaviour
     private float spinBaseLateralVelocity;
 
     [SerializeField] private float spinDodgeSpeed = 20f;
-    [SerializeField] private float spinDuration = 0.6f; 
+    [SerializeField] private float spinDuration = 0.6f;
 
+    [Header("Speed Values")]
+    float alteredDuration;
+    private bool speedAltered;
     private Quaternion startingVisualRotation; 
 
     [Header("Controls activation status")]
@@ -63,6 +67,7 @@ public class ThirdPersonControls : NetworkBehaviour
     {
         if (!IsOwner) return;
         // setting visual for ship 
+        ThrustValue = defaultThrustValue;
         startingVisualRotation = shipVisual.localRotation;
         inputReader.MoveEvent += HandleMove;
         inputReader.BoostFireEvent += BoostForward;
@@ -91,6 +96,15 @@ public class ThirdPersonControls : NetworkBehaviour
     private void FixedUpdate()
     {
         if(UseControls == false) return;
+        if (speedAltered == true)
+        {
+            alteredDuration -= Time.deltaTime;
+            Debug.Log("Remaining Time " + alteredDuration);
+        }
+        if (alteredDuration <= 0f)
+        {
+            speedAltered = false;
+        }
         ProcessTranslation();
         ProcessRotation();
         ProcessVisualRotation();
@@ -278,4 +292,31 @@ public class ThirdPersonControls : NetworkBehaviour
 
 
     public float GetSpinDuration() => spinDuration;
+    public void SetThrustSpeed(float speed, float durationOfEffect)
+    {
+
+        // setup client rpc params
+        ClientRpcParams clientRpc = new ClientRpcParams
+        {
+            // send params to targeted client in this case i'm getting the target based off thier Id
+            Send = new ClientRpcSendParams
+            {
+                TargetClientIds = new ulong[]
+                {
+                    OwnerClientId,
+                }
+            }
+        };
+
+        ModifyClientSpeedValuesClientRpc(speed, durationOfEffect, clientRpc);
+    }
+
+    [ClientRpc]
+    private void ModifyClientSpeedValuesClientRpc(float speed, float duration, ClientRpcParams clientRpc)
+    {
+        ThrustValue = ThrustValue / Mathf.Abs( speed);
+        alteredDuration = duration;
+        speedAltered = true;
+    }
+
 }

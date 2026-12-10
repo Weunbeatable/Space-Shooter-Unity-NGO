@@ -20548,7 +20548,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &2707416081893675415
@@ -24004,7 +24004,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 649188617
+  GlobalObjectIdHash: 1916223285
   InScenePlacedSourceGlobalObjectIdHash: 0
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
@@ -24063,7 +24063,8 @@ MonoBehaviour:
   thirdPersonSettings: {fileID: 11400000, guid: e3c9f66bd864f4246af718706ca8513b,
     type: 2}
   <abilityController>k__BackingField: {fileID: 5679065366520018743}
-  movementSpeed: 45
+  defaultMovementSpeed: 50
+  movementSpeed: 50
   turningRate: 270
   didAltitudeChange: 0
   altitudePositions:
@@ -24094,6 +24095,7 @@ MonoBehaviour:
   positionPitchFator: -2
   positionYawFactor: -5
   playerBody: {fileID: 6364529844426862324}
+  defaultThrustValue: 10
   ThrustValue: 25
   BrakeValue: 15
   controlYawFactor: -10
@@ -24190,7 +24192,6 @@ MonoBehaviour:
   announcementCamera: {fileID: 5548952735441748752}
   abilityCamera: {fileID: 8129951399611704834}
   minimapIconRenderer: {fileID: 266937252078270041}
-  spawnerInstance: {fileID: 0}
   ownerColor: {r: 0.02441454, g: 0, b: 1, a: 1}
   <playerBody>k__BackingField: {fileID: 6364529844426862324}
   <Health>k__BackingField: {fileID: 3105937173566829754}
@@ -25037,7 +25038,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4754081621095445337
 RectTransform:
   m_ObjectHideFlags: 0
@@ -31343,7 +31344,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7329432607572492696
 Transform:
   m_ObjectHideFlags: 0
@@ -31410,7 +31411,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &1537910667192731753
@@ -34571,7 +34572,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7574452473537581761
 RectTransform:
   m_ObjectHideFlags: 0
@@ -34867,7 +34868,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8915198008900858238}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.19750683, y: -0, z: -0, w: 0.9803015}
+  m_LocalRotation: {x: 0.19750683, y: -0, z: -0, w: 0.98030156}
   m_LocalPosition: {x: 0, y: 4.2, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -35511,6 +35512,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: f24986c5005449f4e96046f5edb103a7, type: 3}
       propertyPath: m_Name
       value: ShipBody
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: f24986c5005449f4e96046f5edb103a7, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: f24986c5005449f4e96046f5edb103a7, type: 3}
       propertyPath: m_LocalScale.x

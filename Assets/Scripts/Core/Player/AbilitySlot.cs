@@ -9,14 +9,16 @@ public class AbilitySlot : NetworkBehaviour
 { 
     [SerializeField] public Ability skill;
     [SerializeField] bool isChargeable;
-    [SerializeField] InputReader inputReader;
+    [SerializeField] public InputReader inputReader;
 
     public delegate void OnAbiliityEquipped(Ability ability);
     public event OnAbiliityEquipped AbilityEquipStatusChange;
+    public Action<IEnumerable<GameObject>> onFinished;
     public override void OnNetworkSpawn()
     {
        if(!IsOwner) { return; }
         inputReader.RemoveSkillEvent += SkillCleanup;
+        inputReader.UseAbilityEvent -= ActivatingSkill;
         inputReader.UseAbilityEvent += ActivatingSkill;
     }
     public override void OnNetworkDespawn()
@@ -37,8 +39,11 @@ public class AbilitySlot : NetworkBehaviour
         //{
         //    skill.Use(this.gameObject, wasTriggerFired);
         //}
+        if (skill == null) { return; } // no skill then you shouldn't be able to fire. 
+
         Debug.Log("starting targeting");
-        skill.Use(this.gameObject, wasTriggerFired);
+        skill.Use(this.gameObject);
+        return;
 
     }
     public void SetAbility(Ability abilitySet)

@@ -16,7 +16,6 @@ public class ShipPlayer : NetworkBehaviour
     [SerializeField] CinemachineVirtualCamera announcementCamera;
     [SerializeField] CinemachineVirtualCamera abilityCamera;
     [SerializeField] private SpriteRenderer minimapIconRenderer;
-    [SerializeField] AbilitySpawner spawnerInstance;
 
     [Header("Settings")]
     [SerializeField] public int ownerPriority { get; set; } = 15;
@@ -53,10 +52,7 @@ public class ShipPlayer : NetworkBehaviour
         }
         if (IsOwner)
         {
-            // everyone has the same priority till spawned on network, but your own player will get higher priority 15
-            // when spawned on network 
-            spawnerInstance = AbilitySpawner.Instance;
-            //spawnerInstance.onm
+
             cinemachineVirtualCamera.Priority = ownerPriority;
             thirdPersonCam.Priority = ownerSeconndaryPriority;
             announcementCamera.Priority = announcementPriority;

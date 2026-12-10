@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 1534564561
+  GlobalObjectIdHash: 1153145941
   InScenePlacedSourceGlobalObjectIdHash: 0
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
@@ -68,10 +68,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cursorObject: {fileID: 7426655245594004019}
+  targetObject: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   inputReader: {fileID: 11400000, guid: 2b0ed51268b2b1f46af1702daa4f5fef, type: 2}
-  hasTargettingStarted: 1
+  hasTargettingStarted: 0
   playerReference: {fileID: 0}
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 1025
+  areaAffectRadius: 0
   controllerAimSpeed: 1.5
 --- !u!1 &7426655245594004019
 GameObject:
@@ -101,7 +106,7 @@ Transform:
   m_GameObject: {fileID: 7426655245594004019}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 56.373615, y: -13.754036, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

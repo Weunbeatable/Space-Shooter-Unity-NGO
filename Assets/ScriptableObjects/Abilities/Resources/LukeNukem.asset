@@ -21,3 +21,8 @@ MonoBehaviour:
   coinCost: 0
   targetingStrategy: {fileID: 6715523738910242888, guid: e2c84a171f52332468244d765032cdad,
     type: 3}
+  filterStrategies:
+  - {fileID: 5798299098507560721, guid: 86110e8200321ba43a451561f178ea42, type: 3}
+  effectStrategies:
+  - {fileID: -261852205644510677, guid: 890d83a832d6a544283abd2c140d327d, type: 3}
+  - {fileID: 3142917632931096440, guid: 1f4724d9b7a04d04781a32d06fe5651c, type: 3}

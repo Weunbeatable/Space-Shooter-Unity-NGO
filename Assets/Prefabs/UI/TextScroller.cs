@@ -66,8 +66,11 @@ public class TextScroller : NetworkBehaviour
     public void ResetTextAnchors(RectTransform textTransform, float textWidth)
     {
         // Turn of parent to avoid weird glitching where it randomly starts on and off on the side wasting resources silently. 
-        textTransform.anchoredPosition = new Vector2(textWidth, 0);
-        textTransform.parent.gameObject.SetActive(false);
+        textTransform.anchoredPosition = new Vector2(textWidth + (textWidth/2), 0);
+      //  textTransform.parent.gameObject.SetActive(false);
     }
-
+    private void OnDisable()
+    {
+       
+    }
 }
