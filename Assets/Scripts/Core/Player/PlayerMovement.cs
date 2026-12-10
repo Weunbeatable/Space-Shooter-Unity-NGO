@@ -71,7 +71,7 @@ public class PlayerMovement : NetworkBehaviour
         if (speedAltered == true)
         {
             alteredDuration -= Time.deltaTime;
-            Debug.Log("Remaining Time " + alteredDuration);
+            //Debug.Log("Remaining Time " + alteredDuration);
         }
         if (alteredDuration <= 0f)
         {

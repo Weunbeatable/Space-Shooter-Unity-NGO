@@ -28,10 +28,10 @@ public class Ability : ActionItem
     {
 
         Debug.Log("Target count " + targets.Count());
-        /*foreach (var filterStrategy in filterStrategies)
+        foreach (var filterStrategy in filterStrategies)
         {
             targets = filterStrategy.Filter(targets);
-        }*/
+        }
 
         foreach (var effect in effectStrategies)
         {

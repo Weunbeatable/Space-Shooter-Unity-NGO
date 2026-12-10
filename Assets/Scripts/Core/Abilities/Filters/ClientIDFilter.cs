@@ -27,7 +27,7 @@ namespace Assets.Scripts.Core.Abilities.Filters
         {
             foreach (GameObject gameObject in objectsToFilter)
             {
-                if (gameObject.TryGetComponent<ShipPlayer>(out ShipPlayer networkobj))
+                if (gameObject.transform.parent != null && gameObject.transform.parent.TryGetComponent<ShipPlayer>(out ShipPlayer networkobj))
                 {
             /*        if (networkobj.OwnerClientId == ownerClientID)
                     {
